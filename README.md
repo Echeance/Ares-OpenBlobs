@@ -16,9 +16,9 @@ Un téléphone Android contient des centaines de programmes sans code source. Ce
 
 | Dossier | Remplace | Rôle | Langage | État |
 |---|---|---|---|---|
-| [`tactile`](tactile) | `odm_tsc` | lance le calcul du tactile | C | **en service** ; le calcul Goodix reste fermé |
-| [`domaines`](domaines) | `pd-mapper` | dit où tournent les services du modem et des DSP | Rust | mêmes réponses que l'original sur 20 questions ; pas encore essayé à sa place |
-| [`orbites`](orbites) | `xtra-daemon` | télécharge l'aide au GPS | Rust | écrit, éteint par défaut ; essais GPS à faire |
+| [`touch`](touch) | `odm_tsc` | lance le calcul du tactile | C | **en service** ; le calcul Goodix reste fermé |
+| [`pd-mapper`](pd-mapper) | `pd-mapper` | dit où tournent les services du modem et des DSP | Rust | mêmes réponses que l'original sur 20 questions ; pas encore essayé à sa place |
+| [`xtra`](xtra) | `xtra-daemon` | télécharge l'aide au GPS | Rust | écrit, éteint par défaut ; essais GPS à faire |
 
 Un seul téléphone a servi aux essais. Rien n'est garanti sur un autre modèle.
 
@@ -39,7 +39,7 @@ Un seul téléphone a servi aux essais. Rien n'est garanti sur un autre modèle.
 
 ## Ce qui restera fermé
 
-Les micrologiciels signés (modem, TrustZone, DSP, Wi-Fi) : la puce vérifie la signature du fabricant.
+Les firmwares signés (modem, TrustZone, DSP, Wi-Fi) : la puce vérifie la signature du fabricant.
 
 ---
 Projet indépendant, sans lien avec Qualcomm, Goodix, Nubia ou ZTE. Les noms cités leur appartiennent.

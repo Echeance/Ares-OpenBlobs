@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+// Remplace odm_tsc, le programme tactile d'usine (garde libgdix_*, le calcul de Goodix).
+cc_binary {
+    name: "ares_touch",
+    srcs: ["ares_touch.c"],
+    vendor: true,
+    compile_multilib: "64",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: ["liblog"],
+    ldflags: ["-Wl,--export-dynamic-symbol=socket"],
+}

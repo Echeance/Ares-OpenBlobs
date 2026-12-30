@@ -1,0 +1,24 @@
+# Goodix THP touch daemon (/vendor/bin/odm_tsc, service ztethp)
+type odm_tsc, domain;
+type odm_tsc_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(odm_tsc)
+
+allow odm_tsc self:capability sys_nice;
+# Secours : ares_touch laisse sa place à odm_tsc
+allow odm_tsc odm_tsc_exec:file execute_no_trans;
+allow odm_tsc thp_device:chr_file rw_file_perms;
+allow odm_tsc vendor_data_file:dir search;
+allow odm_tsc thp_vendor_data_file:dir create_dir_perms;
+allow odm_tsc thp_vendor_data_file:file create_file_perms;
+allow odm_tsc thp_vendor_data_file:fifo_file create_file_perms;
+r_dir_file(odm_tsc, sysfs)
+r_dir_file(odm_tsc, proc)
+
+# Aucun droit réseau : libgdix_tsd ouvrait un serveur de mise au point local, inutile en usage normal.
+# Sans socket, la bibliothèque continue normalement.
+dontaudit odm_tsc self:tcp_socket create;
+neverallow odm_tsc self:tcp_socket { create bind listen accept };
+
+# /proc/touchscreen is labelled proc_touchscreen (genfs_contexts)
+allow odm_tsc proc_touchscreen:dir r_dir_perms;
+allow odm_tsc proc_touchscreen:file rw_file_perms;

@@ -1,0 +1,16 @@
+# Quel domaine du modem ou des DSP rend quel service : ares_pd_mapper (device/nubia/qvymir/pd-mapper), à la place de pd-mapper.
+service vendor.pd_mapper /vendor/bin/ares_pd_mapper
+    class core
+    user system
+    group system
+    stdio_to_kmsg
+
+# L'original, si le nôtre s'arrête.
+service vendor.pd_mapper_usine /vendor/bin/pd-mapper
+    user system
+    group system
+    disabled
+
+on property:init.svc.vendor.pd_mapper=restarting
+    stop vendor.pd_mapper
+    start vendor.pd_mapper_usine

@@ -1,0 +1,32 @@
+# ares_xtra : aide au GPS (orbites, heure). Domaine à part, sans aucun droit de l'original dont il n'a pas besoin
+# (binder, hwbinder, collecte QCC, certificats par HAL).
+type ares_xtra, domain;
+type ares_xtra_exec, exec_type, vendor_file_type, file_type;
+type ares_xtra_data_file, file_type, data_file_type;
+init_daemon_domain(ares_xtra)
+
+# HTTPS et SNTP
+net_domain(ares_xtra)
+
+# Modem, par QRTR
+allow ares_xtra self:qipcrtr_socket create_socket_perms_no_ioctl;
+
+# Compteurs et fichier d'orbites
+allow ares_xtra vendor_data_file:dir search;
+allow ares_xtra ares_xtra_data_file:dir rw_dir_perms;
+allow ares_xtra ares_xtra_data_file:file create_file_perms;
+
+# Prises texte du HAL GNSS
+allow ares_xtra vendor_location_socket:dir rw_dir_perms;
+allow ares_xtra vendor_location_socket:sock_file { create getattr setattr unlink write };
+allow ares_xtra vendor_hal_gnss_qti:unix_dgram_socket sendto;
+allow vendor_hal_gnss_qti ares_xtra:unix_dgram_socket sendto;
+# Savoir si l'original tient encore la prise
+allow ares_xtra vendor_location_xtra_daemon:unix_dgram_socket sendto;
+
+# (Android ouvre binder à tout domaine ; sans droit de trouver un service, il ne sert à rien.)
+neverallow ares_xtra service_manager_type:service_manager add;
+neverallow ares_xtra vndservice_manager_type:service_manager *;
+neverallow ares_xtra hwservice_manager_type:hwservice_manager *;
+neverallow ares_xtra vendor_location_data_file:file *;
+neverallow { domain -init -vendor_init -ares_xtra } ares_xtra_data_file:file { read write };

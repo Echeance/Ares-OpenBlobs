@@ -1,0 +1,13 @@
+# Aide au GPS d'Ares. Éteinte ici : init.ares.xtra.rc (system_ext) la met en route, jamais avec xtra-daemon.
+on post-fs-data
+    mkdir /data/vendor/ares_xtra 0700 gps gps
+
+service ares_xtra /vendor/bin/ares_xtra
+    class late_start
+    user gps
+    group gps inet
+    disabled
+    # Si le programme tombe : une relance par minute au plus, et lui-même attend ensuite 5 s, 30 s, 5 min, puis 1 h.
+    gentle_kill
+    restart_period 60
+    task_profiles ServiceCapacityLow
