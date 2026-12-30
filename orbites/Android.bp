@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// Remplace xtra-daemon, l'aide au GPS d'usine (orbites prédites et heure). Essais PC : voir README.md.
+rust_library_rlib {
+    name: "libares_orbites_lib",
+    crate_name: "ares_orbites_lib",
+    srcs: ["src/lib.rs"],
+    edition: "2021",
+    lints: "vendor",
+    clippy_lints: "vendor",
+    vendor_available: true,
+    compile_multilib: "64",
+    rustlibs: [
+        "libaws_lc_rs",
+        "liblibc",
+        "librustls",
+    ],
+    shared_libs: ["liblog"],
+}
+
+rust_binary {
+    name: "ares_orbites",
+    srcs: ["src/main.rs"],
+    edition: "2021",
+    lints: "vendor",
+    clippy_lints: "vendor",
+    vendor: true,
+    prefer_rlib: true,
+    compile_multilib: "64",
+    rustlibs: ["libares_orbites_lib"],
+    init_rc: ["ares_orbites.rc"],
+}

@@ -1,0 +1,26 @@
+# persist.sys.qvymir.orbites : 1 = ares_orbites, 0 = xtra-daemon (l'original). Jamais les deux :
+#  - loc_launcher ne lance pas xtra-daemon quand la clé vaut 1 (gps/utils/loc_cfg.cpp) ;
+#  - ares_orbites refuse de travailler si la prise de l'original est tenue.
+# persist.sys.xtra-daemon.enabled reste le réglage d'Android (« GPS assisté »), valable pour les deux.
+
+# loc_launcher relancé arrête l'original, son enfant, et relit la clé.
+on property:persist.sys.qvymir.orbites=1
+    restart loc_launcher
+
+on property:persist.sys.qvymir.orbites=1 && property:persist.sys.xtra-daemon.enabled=true
+    start ares_orbites
+
+# « stop » sur un service jamais lancé écrit quand même init.svc.*=stopped : d'où la condition « running ».
+on property:persist.sys.xtra-daemon.enabled=false && property:init.svc.ares_orbites=running
+    stop ares_orbites
+
+on property:persist.sys.qvymir.orbites=0 && property:init.svc.ares_orbites=running
+    stop ares_orbites
+
+# L'original ne revient qu'une fois le nôtre arrêté. Au démarrage avec 0, le nôtre n'a jamais tourné : rien.
+on property:persist.sys.qvymir.orbites=0 && property:init.svc.ares_orbites=stopped
+    restart loc_launcher
+
+# Palier de la garde de température (0 à 3). La clé de la garde n'est pas lisible depuis vendor : init en fait une copie.
+on property:sys.qvymir.chaleur=*
+    setprop sys.qvymir.orbites_chaud ${sys.qvymir.chaleur}
