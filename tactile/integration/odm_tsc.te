@@ -14,8 +14,8 @@ allow odm_tsc thp_vendor_data_file:fifo_file create_file_perms;
 r_dir_file(odm_tsc, sysfs)
 r_dir_file(odm_tsc, proc)
 
-# Aucun droit réseau : libgdix_tsd ouvrait un serveur de mise au point local (positions du doigt,
-# écriture dans la puce) joignable par les applis. Sans socket, la bibliothèque continue normalement (notes/blobs.md, B-01).
+# Aucun droit réseau : libgdix_tsd ouvrait un serveur de mise au point local, inutile en usage normal.
+# Sans socket, la bibliothèque continue normalement.
 dontaudit odm_tsc self:tcp_socket create;
 neverallow odm_tsc self:tcp_socket { create bind listen accept };
 

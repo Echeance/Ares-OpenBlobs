@@ -3,8 +3,8 @@
 // Écrit d'après le comportement observé (notes/blobs.md). Le calcul des positions reste dans libgdix_*.so (Goodix).
 //
 // Différences voulues avec l'original :
-//  - aucun port réseau : libgdix_tsd ouvre un serveur de mise au point local, inutile ici
-//    ayant INTERNET, qui sait donner les positions du doigt et écrire dans la puce. Voir socket() plus bas ;
+//  - aucun port réseau : libgdix_tsd ouvre un serveur de mise au point local, inutile en usage
+//    normal. Voir socket() plus bas ;
 //  - si le travail s'arrête, le programme sort et init le relance (pause croissante), au lieu de dormir écran mort ;
 //  - s'il ne peut pas démarrer, ou s'arrête trois fois en une minute, l'original prend sa place.
 #include <android/log.h>
